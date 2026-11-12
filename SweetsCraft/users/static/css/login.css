@@ -1,0 +1,72 @@
+/* Страница входа */
+.auth-page {
+    min-height: 520px;
+    display: grid;
+    place-items: center;
+}
+.auth-card {
+    width: min(100%, 460px);
+    padding: 35px;
+}
+.auth-card h1 {
+    margin-bottom: 10px;
+    color: var(--cocoa);
+    font-size: 52px;
+    line-height: 1;
+}
+.auth-card__intro {
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+.auth-form p {
+    margin-bottom: 15px;
+}
+.auth-form label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+.auth-form input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--paper-warm);
+    color: var(--cocoa);
+    font-size: 14px;
+}
+.auth-form input:focus {
+    border-color: var(--rose);
+    outline: 3px solid rgba(216, 146, 164, 0.25);
+}
+.auth-form .helptext {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+.auth-form .errorlist {
+    margin: 5px 0 0;
+    padding: 0;
+    color: var(--rose-deep);
+    font-size: 11px;
+    list-style: none;
+}
+.auth-form__submit {
+    margin-top: 7px;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+.auth-card__footer {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+.auth-card__footer a {
+    color: var(--rose-deep);
+    font-weight: 700;
+}

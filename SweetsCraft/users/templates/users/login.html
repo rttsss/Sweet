@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Войти — SweetsCraft{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section class="auth-page" aria-labelledby="login-heading">
+        <div class="auth-card">
+            <p class="eyebrow">SweetsCraft / Аккаунт</p>
+            <h1 id="login-heading">Войти</h1>
+            <p class="auth-card__intro">Сохраняйте любимые вкусы и следите за бонусами.</p>
+
+            <form class="auth-form" method="post">
+                {% csrf_token %}
+                {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+                {{ form.as_p }}
+                <button class="detail-action auth-form__submit" type="submit">
+                    Войти <span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <p class="auth-card__footer">
+                Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+            </p>
+        </div>
+    </section>
+{% endblock %}
