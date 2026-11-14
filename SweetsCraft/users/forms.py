@@ -2,6 +2,18 @@ from django import forms
 from .models import Profile
 
 
+class BonusRedemptionForm(forms.Form):
+    points = forms.IntegerField(
+        min_value=1,
+        label='Сколько баллов обменять',
+        widget=forms.NumberInput(attrs={
+            'min': 1,
+            'step': 1,
+            'inputmode': 'numeric',
+        }),
+    )
+
+
 class ProfileForm(forms.ModelForm):
     birth_date = forms.DateField(
         label='Дата рождения',
