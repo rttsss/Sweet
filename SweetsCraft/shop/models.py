@@ -6,8 +6,6 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
-
-
 class Category(models.Model):
     SECTION_CHOICES = [
         ('cake', 'Торты'),
@@ -202,3 +200,56 @@ class Review(models.Model):
 
     def __str__(self):
         return f'{self.user} — {self.product.name}: {self.rating}/5'
+
+
+class Order(models.Model):
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Ожидает оплаты'
+        PAID = 'paid', 'Оплачен'
+        CANCELED = 'canceled', 'Отменён'
+        DEMO_PAID = 'demo_paid', 'Демо оплата'
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='orders',
+        verbose_name='Покупатель',
+    )
+    total = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Сумма')
+    status = models.CharField(
+        max_length=12,
+        choices=Status.choices,
+        default=Status.PENDING,
+        verbose_name='Статус',
+    )
+    payment_id = models.CharField(max_length=100, blank=True, verbose_name='ID платежа')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Создан')
+
+    class Meta:
+        verbose_name = 'Заказ'
+        verbose_name_plural = 'Заказы'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Заказ {self.pk} — {self.get_status_display()}'
+
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name='items',
+        verbose_name='Заказ',
+    )
+    product_name = models.CharField(max_length=200, verbose_name='Товар')
+    variant_name = models.CharField(max_length=100, blank=True, verbose_name='Вариант')
+    unit_price = models.DecimalField(max_digits=8, decimal_places=2, verbose_name='Цена')
+    quantity = models.PositiveSmallIntegerField(verbose_name='Количество')
+
+    class Meta:
+        verbose_name = 'Позиция заказа'
+        verbose_name_plural = 'Состав заказа'
+
+    def __str__(self):
+        return f'{self.product_name} × {self.quantity}'
