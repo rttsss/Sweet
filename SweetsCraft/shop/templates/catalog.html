@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Каталог — SweetCraft{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+<link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="catalog-page category-page">
+        <details class="catalog-filter">
+            <summary>Фильтр</summary>
+            <nav class="catalog-filter__options" aria-label="Категории товаров">
+                <a href="{% url 'cakes' %}">Торты</a>
+                <a href="{% url 'desserts' %}">Десерты</a>
+                <a href="{% url 'drinks' %}">Напитки</a>
+            </nav>
+        </details>
+
+        <section class="category-heading" aria-labelledby="catalog-heading">
+            <div>
+                <p class="eyebrow">SweetCraft / Каталог</p>
+                <h1 id="catalog-heading">Все товары</h1>
+            </div>
+            <p>Торты, десерты и напитки нашей кондитерской.</p>
+        </section>
+
+        <div class="cakes-grid">
+            {% for product in products %}
+                {% include 'partials/product_card.html' with product=product %}
+            {% empty %}
+                <p>В каталоге пока нет товаров.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
