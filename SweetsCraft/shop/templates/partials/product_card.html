@@ -1,0 +1,44 @@
+{% load static %}
+<article class="cake-card{% if product.transparent %} cake-card--transparent{% endif %}{% if not product.image %} cake-card--drink{% endif %}">
+    <a class="cake-card__link" href="{% if product.category.section == 'cake' %}{% url 'cake_detail' product.slug %}{% elif product.category.section == 'dessert' %}{% url 'dessert_detail' product.slug %}{% else %}{% url 'drink_detail' product.slug %}{% endif %}">
+        <div class="cake-card__image-wrap">
+            {% if product.image %}
+                <img class="cake-card__image" src="{% static product.image %}" alt="{{ product.name }}" loading="lazy">
+            {% else %}
+                <div class="product-card__placeholder" aria-hidden="true"><span>{{ product.mark }}</span></div>
+            {% endif %}
+            <span class="cake-card__category">{{ product.category }}</span>
+        </div>
+        <div class="cake-card__body">
+            <div>
+                <h3>{{ product.catalog_title }}</h3>
+                <p class="cake-card__composition">{{ product.composition }}</p>
+            </div>
+            <div class="cake-card__footer">
+                <p class="cake-card__price">
+                    <strong>{% if product.price_piece %}{{ product.price_piece }}{% else %}{{ product.price_full }}{% endif %}</strong>
+                    {% if product.price_piece %}<span>/ {{ product.price_unit|default:'шт.' }}</span>{% endif %}
+                </p>
+                <span class="cake-card__arrow" aria-hidden="true">→</span>
+            </div>
+        </div>
+    </a>
+
+    {% if product.variants.all %}
+        {% if user.is_authenticated %}
+            <form class="cake-card__cart-form" method="post" action="{% url 'cart_add' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button class="add-to-cart" type="submit">
+                    <span aria-hidden="true">＋</span> В корзину
+                </button>
+            </form>
+        {% else %}
+            <div class="cake-card__cart-form">
+                <a class="add-to-cart" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">
+                    Войти, чтобы добавить
+                </a>
+            </div>
+        {% endif %}
+    {% endif %}
+</article>
