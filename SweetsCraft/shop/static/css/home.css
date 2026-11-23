@@ -1,0 +1,90 @@
+/* Главная страница каталога */
+.catalog-hero {
+    position: relative;
+    min-height: 490px;
+    overflow: hidden;
+    border: 1px solid rgba(229, 217, 216, 0.75);
+    border-radius: var(--radius-panel);
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(390px, 1.05fr);
+    align-items: center;
+    background: var(--paper);
+    box-shadow: var(--shadow-soft);
+}
+.catalog-hero::before {
+    position: absolute;
+    right: 29%;
+    bottom: -120px;
+    width: 310px;
+    height: 220px;
+    border-radius: 56% 44% 34% 66%;
+    background: var(--mint-soft);
+    content: "";
+    transform: rotate(-13deg);
+}
+.catalog-hero__copy {
+    position: relative;
+    z-index: 1;
+    padding: 62px 25px 62px 60px;
+}
+.catalog-hero h1 {
+    max-width: 610px;
+    margin-bottom: 20px;
+    color: var(--cocoa);
+    font-size: 65px;
+    letter-spacing: 0;
+    line-height: 0.98;
+}
+.catalog-hero__lead {
+    max-width: 500px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 16px;
+}
+.catalog-hero__visual {
+    position: relative;
+    min-height: 490px;
+    display: grid;
+    place-items: center;
+}
+.catalog-hero__shape {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+}
+.catalog-hero__shape--pink {
+    top: 28px;
+    right: 13px;
+    width: 245px;
+    height: 160px;
+    border-radius: 39% 61% 57% 43%;
+    background: var(--rose-soft);
+    transform: rotate(17deg);
+}
+.catalog-hero__shape--mint {
+    right: 18px;
+    bottom: 23px;
+    width: 280px;
+    height: 150px;
+    border-radius: 66% 34% 45% 55%;
+    background: var(--mint);
+    transform: rotate(-8deg);
+}
+.catalog-hero__image-frame {
+    position: relative;
+    z-index: 1;
+    width: min(88%, 500px);
+    aspect-ratio: 0.98;
+    overflow: hidden;
+    border: 12px solid var(--milk);
+    border-radius: 48% 19% 47% 22%;
+    background: var(--paper-warm);
+    box-shadow: var(--shadow);
+    transform: rotate(3deg);
+}
+.catalog-hero__image-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}

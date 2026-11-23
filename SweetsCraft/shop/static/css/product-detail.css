@@ -1,0 +1,131 @@
+/* Детальная страница товара */
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 6vw, 76px);
+    align-items: start;
+}
+.detail-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 10px solid var(--paper);
+    border-radius: var(--radius-panel);
+    background: var(--rose-soft);
+    box-shadow: var(--shadow);
+}
+.detail-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+.detail-media--transparent img {
+    padding: 24px;
+    object-fit: contain;
+}
+.detail-media__label {
+    top: 20px;
+    left: 20px;
+}
+.detail-content {
+    padding-top: 10px;
+}
+.detail-content h1 {
+    margin-bottom: 18px;
+    color: var(--cocoa);
+    font-size: 57px;
+    line-height: 0.98;
+}
+.detail-content__intro {
+    max-width: 570px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 15px;
+}
+.detail-prices {
+    padding: 19px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+.detail-price {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.detail-price + .detail-price {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+}
+.detail-price span,
+.detail-price small {
+    color: var(--muted);
+    font-size: 11px;
+}
+.detail-price strong {
+    color: var(--rose-deep);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    line-height: 1.2;
+}
+.detail-section {
+    padding-bottom: 25px;
+}
+.detail-section h2 {
+    margin-bottom: 9px;
+    color: var(--cocoa);
+    font-size: 22px;
+}
+.detail-section p {
+    max-width: 610px;
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+.detail-note {
+    margin-top: 9px;
+    color: var(--rose-deep) !important;
+    font-size: 12px !important;
+}
+.nutrition-grid {
+    max-width: 610px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+.nutrition-grid div {
+    padding: 12px 11px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--paper-warm);
+}
+.nutrition-grid dt {
+    min-height: 32px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.25;
+}
+.nutrition-grid dd {
+    margin: 4px 0 0;
+    color: var(--rose-deep);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+.detail-action {
+    margin-top: 2px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--rose);
+}
+.detail-prices--single {
+    grid-template-columns: 1fr;
+}
+.detail-prices--single .detail-price + .detail-price {
+    padding-left: 0;
+    border-left: 0;
+}
