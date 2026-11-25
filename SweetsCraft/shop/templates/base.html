@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Авторские торты, десерты и напитки SweetCraft">
+    <title>{% block title %}SweetsCraft — кондитерская{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <input type="checkbox" id="menu-checkbox" class="menu-checkbox">
+
+    <header class="site-header">
+        <div class="page-shell site-header__inner">
+
+            <a class="brand" href="{% url 'index' %}" aria-label="SweetCraft, на главную">
+                <span class="brand__mark" aria-hidden="true">S</span>
+                <span class="brand__text">SweetsCraft<small>кондитерская</small></span>
+            </a>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <a class="header-action profile-header-link" href="{% url 'profile' %}">
+                        <span class="header-avatar">
+                            {% if user.profile.avatar %}
+                                <img src="{{ user.profile.avatar.url }}" alt="Аватар">
+                            {% else %}
+                                <span class="header-avatar__placeholder">♡</span>
+                            {% endif %}
+                        </span>
+                        <span>Личный кабинет</span>
+                    </a>
+                {% endif %}
+                <a class="header-action" href="{% url 'login' %}">Войти</a>
+                <a class="header-action header-action--register" href="{% url 'register' %}">Регистрация</a>
+
+                <label class="menu-toggle" for="menu-checkbox">
+                    <span class="menu-toggle__icon" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                    </span>
+                    <span class="menu-toggle__text menu-toggle__text--open">Меню</span>
+                    <span class="menu-toggle__text menu-toggle__text--close">Закрыть</span>
+                </label>
+            </div>
+
+        </div>
+    </header>
+
+    <label class="side-menu-backdrop" for="menu-checkbox"></label>
+
+    <aside class="side-menu" aria-label="Меню магазина">
+
+        <div class="side-menu__header">
+            <div>
+                <p class="eyebrow">SweetsCraft</p>
+                <h2>Меню</h2>
+            </div>
+        </div>
+
+        <nav class="side-menu__nav" aria-label="Меню магазина">
+
+            <a class="side-menu__link" href="{% url 'catalog' %}">
+                Каталог
+            </a>
+
+            <a class="side-menu__link" href="{% url 'game' %}">
+                Бонусная игра
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <main class="page-shell page-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-shell site-footer__inner">
+            <p>SweetsCraft</p>
+        </div>
+    </footer>
+
+</body>
+</html>
