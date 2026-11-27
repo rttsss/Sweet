@@ -1,0 +1,30 @@
+        <!-- Отзывы -->
+        <section class="reviews-section" aria-labelledby="reviews-heading">
+
+            <div class="reviews-heading">
+
+                <p class="eyebrow">Мнение покупателей</p>
+
+                <h2 id="reviews-heading">Отзывы</h2>
+
+                {% if average_rating %}
+                    <p class="reviews-summary">
+                        Средняя оценка:
+                        <strong>{{ average_rating|floatformat:1 }} / 5</strong>
+                        <span>·</span>
+                        {{ review_count }} отзывов
+                    </p>
+                {% else %}
+                    <p class="reviews-summary">
+                        Пока нет оценок · 0 отзывов
+                    </p>
+                {% endif %}
+
+            </div>
+
+            <!-- Список отзывов -->
+            {% include 'partials/review_list.html' %}
+
+            {% include 'partials/review_form.html' %}
+        </section>
+

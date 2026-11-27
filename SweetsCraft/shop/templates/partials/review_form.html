@@ -1,0 +1,72 @@
+            <!-- Форма добавления или редактирования -->
+            <div class="review-form-section">
+
+                {% if user.is_authenticated %}
+
+                    <h3>
+                        {% if user_review %}
+                            Изменить свой отзыв
+                        {% else %}
+                            Оставить отзыв
+                        {% endif %}
+                    </h3>
+
+                    <form method="post" class="review-form">
+
+                        {% csrf_token %}
+
+                        {% if review_form.non_field_errors %}
+                            <div class="form-errors">
+                                {{ review_form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="review-form__field">
+
+                            <label for="{{ review_form.rating.id_for_label }}">
+                                Ваша оценка
+                            </label>
+
+                            {{ review_form.rating }}
+                            {{ review_form.rating.errors }}
+
+                        </div>
+
+                        <div class="review-form__field">
+
+                            <label for="{{ review_form.text.id_for_label }}">
+                                Ваш отзыв
+                            </label>
+
+                            {{ review_form.text }}
+                            {{ review_form.text.errors }}
+
+                        </div>
+
+                        <button type="submit" class="detail-action">
+
+                            {% if user_review %}
+                                Сохранить изменения
+                            {% else %}
+                                Опубликовать отзыв
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <h3>Хотите поделиться впечатлениями?</h3>
+
+                    <p>
+                        Чтобы оставить отзыв, необходимо войти в аккаунт.
+                    </p>
+
+                    <a class="detail-action" href="{% url 'login' %}">
+                        Войти в аккаунт
+                    </a>
+
+                {% endif %}
+
+            </div>
