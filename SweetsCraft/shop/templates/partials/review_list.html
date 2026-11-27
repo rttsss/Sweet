@@ -1,0 +1,13 @@
+            <div class="reviews-list">
+
+                {% for review in reviews %}
+
+                    {% include 'partials/review_card.html' with review=review user=user only %}
+
+                {% empty %}
+
+                    <p>Пока никто не оставил отзыв об этом товаре.</p>
+
+                {% endfor %}
+
+            </div>
