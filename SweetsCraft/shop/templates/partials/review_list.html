@@ -2,7 +2,7 @@
 
                 {% for review in reviews %}
 
-                    {% include 'partials/review_card.html' with review=review user=user only %}
+                    {% include 'partials/review_card.html' with review=review user=user %}
 
                 {% empty %}
 
