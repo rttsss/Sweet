@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Корзина — SweetCraft{% endblock %}
+
+{% block content %}
+    <section class="cart-page" aria-labelledby="cart-heading">
+        <a class="back-link" href="{% url 'catalog' %}">
+            <span aria-hidden="true">←</span> Продолжить покупки
+        </a>
+
+        <div class="cart-heading">
+            <p class="eyebrow">SweetCraft / Покупки</p>
+            <h1 id="cart-heading">Корзина</h1>
+        </div>
+
+        {% if messages %}
+            <ul class="checkout-messages">
+                {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if items %}
+            <div class="cart-layout">
+                <div class="cart-items">
+                    {% for item in items %}
+                        <article class="cart-item">
+                            <a class="cart-item__image" href="{% if item.variant.product.category.section == 'cake' %}{% url 'cake_detail' item.variant.product.slug %}{% elif item.variant.product.category.section == 'dessert' %}{% url 'dessert_detail' item.variant.product.slug %}{% else %}{% url 'drink_detail' item.variant.product.slug %}{% endif %}">
+                                {% if item.variant.product.image %}
+                                    <img src="{% static item.variant.product.image %}" alt="{{ item.variant.product.name }}">
+                                {% else %}
+                                    <span>{{ item.variant.product.mark }}</span>
+                                {% endif %}
+                            </a>
+
+                            <div class="cart-item__info">
+                                <p class="eyebrow">{{ item.variant.product.category }}</p>
+                                <h2>{{ item.variant.product.name }}</h2>
+                                <p class="cart-item__variant">
+                                    {% if item.variant.variant_type == 'whole' %}
+                                        Целый товар{% if item.variant.portion %}, {{ item.variant.portion }}{% endif %}
+                                    {% else %}
+                                        {{ item.variant.unit|default:'Порция / штука' }}
+                                    {% endif %}
+                                </p>
+                                <strong class="cart-item__price">{{ item.variant.price|floatformat:0 }} ₽</strong>
+                            </div>
+
+                            <div class="cart-item__controls">
+                                <form method="post" action="{% url 'cart_change' item.variant.id %}" class="cart-quantity">
+                                    {% csrf_token %}
+                                    <button type="submit" name="action" value="decrease" aria-label="Уменьшить количество">−</button>
+                                    <output>{{ item.quantity }}</output>
+                                    <button type="submit" name="action" value="increase" aria-label="Увеличить количество">+</button>
+                                </form>
+                                <strong class="cart-item__subtotal">{{ item.subtotal|floatformat:0 }} ₽</strong>
+                                <form method="post" action="{% url 'cart_change' item.variant.id %}">
+                                    {% csrf_token %}
+                                    <button class="cart-item__remove" type="submit" name="action" value="remove">Удалить</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+
+                <aside class="cart-summary" aria-label="Итого">
+                    <p>Итого</p>
+                    <strong>{{ total|floatformat:0 }} ₽</strong>
+                    <form method="post" action="{% url 'cart_clear' %}">
+                        {% csrf_token %}
+                        <button type="submit">Очистить корзину</button>
+                    </form>
+                    <form method="post" action="{% url 'checkout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="cart-buy-button">Оплатить картой</button>
+                    </form>
+                </aside>
+            </div>
+        {% else %}
+            <div class="cart-empty">
+                <p>В корзине пока пусто.</p>
+                <a class="detail-action" href="{% url 'catalog' %}">Перейти в каталог <span aria-hidden="true">→</span></a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
