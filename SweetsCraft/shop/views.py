@@ -1,8 +1,12 @@
+from decimal import Decimal
 from django.db.models import Avg, Count
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
 from .forms import ReviewForm
-from .models import Product, Review
+from .models import Product, ProductVariant, Review
 
 
 def index(request):
@@ -133,3 +137,95 @@ def delete_review(request, review_id):
         'drink': 'drink_detail',
     }
     return redirect(detail_urls[section], slug=product.slug)
+
+
+def _save_cart(request, cart):
+    request.session['cart'] = cart
+    request.session['cart_count'] = sum(cart.values())
+
+
+def cart_detail(request):
+    cart = request.session.get('cart', {})
+    variants = ProductVariant.objects.filter(
+        pk__in=cart
+    ).select_related('product', 'product__category')
+    variants_by_id = {str(variant.pk): variant for variant in variants}
+
+    items = []
+    total = Decimal('0.00')
+    clean_cart = {}
+    for variant_id, quantity in cart.items():
+        variant = variants_by_id.get(str(variant_id))
+        if not variant:
+            continue
+
+        try:
+            quantity = max(1, int(quantity))
+        except (TypeError, ValueError):
+            continue
+        subtotal = variant.price * quantity
+        total += subtotal
+        clean_cart[str(variant.pk)] = quantity
+        items.append({'variant': variant, 'quantity': quantity, 'subtotal': subtotal})
+
+    if clean_cart != cart:
+        _save_cart(request, clean_cart)
+
+    return render(request, 'cart.html', {'items': items, 'total': total})
+
+
+def cart_add(request, product_id):
+    if not request.user.is_authenticated:
+        return redirect('login')
+
+    product = get_object_or_404(
+        Product.objects.prefetch_related('variants'),
+        pk=product_id,
+    )
+    variants = list(product.variants.all())
+    variant = next(
+        (item for item in variants if item.variant_type == 'piece'),
+        variants[0] if variants else None,
+    )
+    if variant:
+        cart = request.session.get('cart', {})
+        variant_id = str(variant.pk)
+        cart[variant_id] = int(cart.get(variant_id, 0)) + 1
+        _save_cart(request, cart)
+
+    next_url = request.POST.get('next')
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+    ):
+        return redirect(next_url)
+    return redirect(reverse('cart_detail'))
+
+
+def cart_change(request, variant_id):
+    cart = request.session.get('cart', {})
+    key = str(variant_id)
+    if key in cart:
+        action = request.POST.get('action')
+        try:
+            quantity = max(1, int(cart[key]))
+        except (TypeError, ValueError):
+            cart.pop(key)
+            _save_cart(request, cart)
+            return redirect('cart_detail')
+        if action == 'increase':
+            cart[key] = quantity + 1
+        elif action == 'decrease':
+            if quantity <= 1:
+                cart.pop(key)
+            else:
+                cart[key] = quantity - 1
+        elif action == 'remove':
+            cart.pop(key)
+        _save_cart(request, cart)
+    return redirect('cart_detail')
+
+
+def cart_clear(request):
+    _save_cart(request, {})
+    return redirect('cart_detail')
