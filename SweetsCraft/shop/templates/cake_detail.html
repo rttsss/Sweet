@@ -60,6 +60,35 @@
 
                 </div>
 
+                {% if product_variants %}
+                    <div class="detail-cart-options" aria-label="Добавить товар в корзину">
+                        {% if user.is_authenticated %}
+                            {% for variant in product_variants %}
+                                <form method="post" action="{% url 'cart_add' cake.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="variant_id" value="{{ variant.id }}">
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button class="detail-action" type="submit">
+                                        В корзину:
+                                        {% if variant.variant_type == 'whole' %}
+                                            {% if detail_kind == 'cake' %}целый торт{% else %}целый товар{% endif %}
+                                        {% elif detail_kind == 'cake' %}
+                                            кусок
+                                        {% else %}
+                                            {{ variant.unit|default:'порция / штука' }}
+                                        {% endif %}
+                                        — {{ variant.price|floatformat:0 }} ₽
+                                    </button>
+                                </form>
+                            {% endfor %}
+                        {% else %}
+                            <a class="detail-action" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">
+                                Войти, чтобы добавить товар в корзину
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
                 <section class="detail-section" aria-labelledby="composition-heading">
                     <h2 id="composition-heading">Состав</h2>
                     <p>{{ cake.composition }}</p>

@@ -121,6 +121,26 @@
     padding-bottom: 4px;
     border-bottom: 1px solid var(--rose);
 }
+
+.detail-cart-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.detail-cart-options form {
+    margin: 0;
+}
+
+.detail-cart-options .detail-action {
+    min-height: 48px;
+    padding: 0 0 4px;
+    border: 0;
+    border-bottom: 1px solid var(--rose);
+    background: transparent;
+    cursor: pointer;
+}
 .detail-prices--single {
     grid-template-columns: 1fr;
 }
