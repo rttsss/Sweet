@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+}
+
+.game-wrapper {
+    width: 100%;
+    max-width: 420px;
+    margin: 28px auto 0;
+    padding: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ===== Шапка ===== */
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.game-message {
+    min-height: 20px;
+    margin: 8px 0 0;
+    color: #a33e4c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#cooldown {
+    color: #c0392b;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== Игровое поле (только небо) ===== */
+#game-area {
+    position: relative;
+    height: 75vh;
+    max-height: 640px;
+    background: linear-gradient(180deg, #a8e6ff 0%, #e6f7ff 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+    cursor: pointer;
+}
+
+/* ===== МИР ===== */
+#world {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    transition: none;
+    z-index: 10;
+}
+
+/* Контейнер для тортиков. Привязан к низу. */
+#tower-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+}
+
+/* ===== Слои торта ===== */
+.cake {
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    border-radius: 4px;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .35),
+        inset 0 -2px 0 rgba(0, 0, 0, .15),
+        0 2px 4px rgba(0, 0, 0, .2);
+    will-change: left, bottom;
+    /* Плавно меняем маску, если понадобится */
+    transition: clip-path 0.1s;
+}
+
+#current-cake {
+    z-index: 20;
+}
+
+.cake.placed {
+    z-index: 15;
+}
+
+/* Типы слоёв */
+.cake.layer-sponge {
+    background: linear-gradient(180deg, #e8c89a 0%, #d4a574 100%);
+}
+
+.cake.layer-choco {
+    background: linear-gradient(180deg, #6b4423 0%, #4a2c14 100%);
+}
+
+.cake.layer-cream {
+    background: linear-gradient(180deg, #fffaf0 0%, #f0e6d2 100%);
+    border-radius: 6px;
+}
+
+.cake.layer-berry {
+    background: linear-gradient(180deg, #e63950 0%, #a8203a 100%);
+}
+
+/* Крыша */
+.cake.layer-top {
+    background: linear-gradient(180deg, #fff5f8 0%, #ffd1dc 100%);
+    border-radius: 50% 50% 8px 8px / 60% 60% 8px 8px;
+    height: 38px;
+}
+
+.cake.layer-top::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 35% 35%, #ff5577 0%, #c8102e 70%);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+
+/* ===== HUD ===== */
+#score-display {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, .9);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 30;
+}
+
+#finish-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #4caf50;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(76, 175, 80, .4);
+    z-index: 30;
+}
+
+#finish-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Оверлей ===== */
+#overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 24px;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+}
+
+#overlay h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+}
+
+#overlay p {
+    margin: 0 0 20px;
+    opacity: .9;
+    max-width: 280px;
+    line-height: 1.4;
+}
+
+#overlay button {
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    background: #ff6b9d;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, .5);
+    transition: transform .1s;
+}
+
+#overlay button:hover {
+    transform: scale(1.05);
+}
+#overlay button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+#overlay button:active {
+    transform: scale(.97);
+}
