@@ -1,0 +1,66 @@
+/* Бонусная игра */
+.game-page {
+    max-width: 760px;
+}
+.game-page h1 {
+    margin-bottom: 15px;
+    color: var(--cocoa);
+    font-size: 67px;
+    line-height: 0.98;
+}
+.game-page > p:not(.eyebrow) {
+    max-width: 540px;
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+.game-panel {
+    margin-top: 44px;
+    padding: 32px;
+    border: var(--surface-border);
+    border-radius: var(--radius-panel);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--mint-soft);
+    box-shadow: var(--shadow-soft);
+}
+.game-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.game-summary > div {
+    display: grid;
+    gap: 5px;
+}
+.game-summary > div > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+.game-summary strong {
+    color: var(--rose-deep);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+}
+.game-expiration {
+    margin-top: 12px;
+    font-size: 12px !important;
+}
+.game-panel__number {
+    color: var(--rose-deep);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 51px;
+    font-weight: 700;
+    line-height: 1;
+}
+.game-panel h2 {
+    margin-bottom: 5px;
+    color: var(--cocoa);
+    font-size: 29px;
+}
+.game-panel p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}

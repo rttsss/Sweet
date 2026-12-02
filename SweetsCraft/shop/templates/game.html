@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Бонусная игра — SweetCraft{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/game.css' %}">
+<link rel="stylesheet" href="{% static 'css/cake-tower.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+    <section class="game-page" aria-labelledby="game-heading">
+        <p class="eyebrow">SweetCraft / Бонусы</p>
+        <h1 id="game-heading">Торт-башня</h1>
+        <p>Ставь слои точно друг на друга: каждый слой приносит один бонусный балл.</p>
+
+        <div class="game-summary game-panel">
+            <div><span>Баллы за сегодня</span><strong id="points">{{ today_points }}</strong></div>
+            <div><span>Осталось попыток</span><strong><span id="attempts">{{ attempts_remaining }}</span> / 3</strong></div>
+            <div><span>Баланс баллов</span><strong id="balance">{{ profile.bonus_points }}</strong></div>
+        </div>
+        <p class="game-expiration">Неиспользованные баллы сгорают через календарный месяц. 1 балл = 0,50 ₽.</p>
+
+        <form id="game-csrf-token" hidden>{% csrf_token %}</form>
+        <div class="game-wrapper">
+            <div class="hud">
+                <div>Сегодня: <b id="daily-points">{{ today_points }}</b> баллов</div>
+                <div>Попытки: <b id="attempts-hud">{{ attempts_remaining }}</b>/3</div>
+            </div>
+
+            <div
+                id="game-area"
+                data-start-url="{% url 'game_start' %}"
+                data-finish-url="{% url 'game_finish' %}"
+            >
+                <div id="world">
+                    <div id="tower-container"></div>
+                    <div id="current-cake" class="cake hidden"></div>
+                </div>
+
+                <div id="score-display">Слоёв: <b id="score">0</b></div>
+                <button id="finish-btn" class="hidden" type="button">Готово 🎂</button>
+
+                <div id="overlay">
+                    <h2 id="overlay-title">{% if attempts_remaining %}Собери торт{% else %}Попытки закончились{% endif %}</h2>
+                    <p id="overlay-text">
+                        {% if attempts_remaining %}
+                            Нажимай на поле или пробел, чтобы остановить слой. Чем выше башня, тем больше баллов. В день доступно три попытки.
+                        {% else %}
+                            Сегодня сыграны все три попытки. Возвращайся завтра!
+                        {% endif %}
+                    </p>
+                    <button id="start-btn" type="button"{% if not attempts_remaining %} class="hidden"{% endif %}>
+                        Играть
+                    </button>
+                </div>
+            </div>
+            <p id="game-message" class="game-message" role="status" aria-live="polite"></p>
+        </div>
+    </section>
+    <script src="{% static 'js/cake-tower.js' %}?v=3" defer></script>
+{% endblock %}
