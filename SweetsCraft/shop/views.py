@@ -1,12 +1,19 @@
+import json
 from decimal import Decimal
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.db.models import Avg, Count
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .forms import ReviewForm
 from .models import Product, ProductVariant, Review
+from users.bonus import expire_bonus_points, game_local_date, game_summary, one_month_from
+from users.models import BonusGameAttempt, BonusPointLot, Profile
 
 
 def index(request):
@@ -229,3 +236,107 @@ def cart_change(request, variant_id):
 def cart_clear(request):
     _save_cart(request, {})
     return redirect('cart_detail')
+
+
+def game(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    profile = expire_bonus_points(profile)
+    summary = game_summary(profile)
+    return render(
+        request,
+        'game.html',
+        {'profile': profile, **summary},
+    )
+
+
+def game_start(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    played_on = game_local_date()
+
+    with transaction.atomic():
+        profile = Profile.objects.select_for_update().get(pk=profile.pk)
+        profile = expire_bonus_points(profile)
+        summary = game_summary(profile, played_on)
+        if not summary['attempts_remaining']:
+            return JsonResponse(
+                {'error': 'На сегодня попытки закончились.', **summary},
+                status=409,
+            )
+
+        attempt_number = summary['attempts_used'] + 1
+        attempt = BonusGameAttempt.objects.create(
+            profile=profile,
+            played_on=played_on,
+            attempt_number=attempt_number,
+        )
+        summary = game_summary(profile, played_on)
+
+    return JsonResponse({
+        'attempt_id': attempt.pk,
+        'attempt_number': attempt_number,
+        'bonus_points': profile.bonus_points,
+        **summary,
+    })
+
+
+def game_finish(request):
+    try:
+        payload = json.loads(request.body or '{}')
+        attempt_id = payload.get('attempt_id')
+        score = payload.get('score')
+    except (json.JSONDecodeError, AttributeError):
+        return JsonResponse({'error': 'Не удалось прочитать результат игры.'}, status=400)
+
+    if (
+        not isinstance(attempt_id, int)
+        or isinstance(attempt_id, bool)
+        or not isinstance(score, int)
+        or isinstance(score, bool)
+        or score < 0
+        or score > 300
+    ):
+        return JsonResponse({'error': 'Некорректный результат игры.'}, status=400)
+
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    now = timezone.now()
+    with transaction.atomic():
+        profile = Profile.objects.select_for_update().get(pk=profile.pk)
+        profile = expire_bonus_points(profile, now=now)
+        attempt = BonusGameAttempt.objects.select_for_update().filter(
+            pk=attempt_id,
+            profile=profile,
+        ).first()
+        if not attempt:
+            return JsonResponse(
+                {'error': 'Игровая попытка не найдена.'},
+                status=404,
+            )
+
+        if attempt.completed_at:
+            if attempt.score != score:
+                return JsonResponse({'error': 'Результат этой попытки уже сохранён.'}, status=409)
+        else:
+            attempt.score = score
+            attempt.completed_at = now
+            attempt.save(update_fields=['score', 'completed_at'])
+
+            if score:
+                BonusPointLot.objects.create(
+                    profile=profile,
+                    attempt=attempt,
+                    points_earned=score,
+                    points_remaining=score,
+                    earned_at=now,
+                    expires_at=one_month_from(now),
+                )
+                profile.bonus_points += score
+                profile.save(update_fields=['bonus_points'])
+
+        summary = game_summary(profile)
+
+    return JsonResponse({
+        'attempt_points': score,
+        'bonus_points': profile.bonus_points,
+        'expires_on': game_local_date(one_month_from(now)).isoformat() if score else None,
+        **summary,
+    })

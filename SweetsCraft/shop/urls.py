@@ -14,5 +14,8 @@ urlpatterns = [
     path('desserts/<slug:slug>/', views.dessert_detail, name='dessert_detail'),
     path('drinks/', views.drink_list, name='drinks'),
     path('drinks/<slug:slug>/', views.drink_detail, name='drink_detail'),
+    path('game/', views.game, name='game'),
+    path('game/start/', views.game_start, name='game_start'),
+    path('game/finish/', views.game_finish, name='game_finish'),
     path('reviews/<int:review_id>/delete/', views.delete_review, name='delete_review'),
 ]
