@@ -207,7 +207,7 @@ class Order(models.Model):
         PENDING = 'pending', 'Ожидает оплаты'
         PAID = 'paid', 'Оплачен'
         CANCELED = 'canceled', 'Отменён'
-        DEMO_PAID = 'demo_paid', 'Демо оплата'
+        DEMO_PAID = 'demo_paid', 'Покупка оформлена (демо)'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(
@@ -220,10 +220,9 @@ class Order(models.Model):
     status = models.CharField(
         max_length=12,
         choices=Status.choices,
-        default=Status.PENDING,
+        default=Status.DEMO_PAID,
         verbose_name='Статус',
     )
-    payment_id = models.CharField(max_length=100, blank=True, verbose_name='ID платежа')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Создан')
 
     class Meta:

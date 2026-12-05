@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Спасибо за покупку — SweetsCraft{% endblock %}
+
+{% block content %}
+<section class="cart-page order-success" aria-labelledby="order-success-heading">
+    <div class="order-confirmation">
+        {% if order.status == 'paid' or order.status == 'demo_paid' %}
+            <span class="order-confirmation__mark" aria-hidden="true">✓</span>
+            <p class="eyebrow">SweetsCraft / Заказ</p>
+            <h1 id="order-success-heading">Спасибо за покупку!</h1>
+            <p>Ваш заказ оформлен на сумму <strong>{{ order.total|floatformat:0 }} ₽</strong>.</p>
+            <p class="order-confirmation__note">Это демонстрационное оформление: деньги не списываются.</p>
+        {% elif order.status == 'canceled' %}
+            <p class="eyebrow">SweetsCraft / Заказ</p>
+            <h1 id="order-success-heading">Заказ отменён</h1>
+            <p>Вы можете вернуться в корзину и оформить его снова.</p>
+            <a class="detail-action" href="{% url 'cart_detail' %}">Вернуться в корзину <span aria-hidden="true">→</span></a>
+        {% else %}
+            <p class="eyebrow">SweetsCraft / Заказ</p>
+            <h1 id="order-success-heading">Заказ ожидает обработки</h1>
+            <p>Сумма заказа: <strong>{{ order.total|floatformat:0 }} ₽</strong></p>
+        {% endif %}
+        <a class="detail-action" href="{% url 'catalog' %}">Вернуться в каталог <span aria-hidden="true">→</span></a>
+    </div>
+</section>
+{% endblock %}

@@ -178,6 +178,49 @@
     color: #8c3434;
 }
 
+.order-confirmation {
+    max-width: 620px;
+    margin: 48px auto;
+    padding: 48px 36px;
+    border: 2px solid var(--rose);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.order-confirmation__mark {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--mint-soft);
+    color: var(--rose-deep);
+    font-size: 30px;
+}
+
+.order-confirmation h1 {
+    margin-bottom: 16px;
+    color: var(--cocoa);
+    font-size: clamp(36px, 6vw, 56px);
+}
+
+.order-confirmation > p:not(.eyebrow) {
+    margin-bottom: 24px;
+    color: var(--muted);
+}
+
+.order-confirmation .order-confirmation__note {
+    margin-top: -10px;
+    font-size: 13px;
+}
+
+.order-confirmation strong {
+    color: var(--rose-deep);
+}
+
 .cart-summary {
     padding: 24px;
     display: grid;

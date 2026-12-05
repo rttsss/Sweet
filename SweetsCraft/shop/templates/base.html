@@ -84,6 +84,7 @@
         </svg>
         <span class="floating-cart__count">{{ request.session.cart_count|default:0 }}</span>
     </a>
+
     <main class="page-shell page-main">
         {% block content %}{% endblock %}
     </main>
