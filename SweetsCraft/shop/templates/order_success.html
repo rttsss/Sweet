@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Спасибо за заказ — SweetsCraft{% endblock %}
+
+{% block content %}
+<section class="cart-page order-success">
+    <p class="eyebrow">SweetsCraft / Заказ</p>
+    {% if order.status == 'paid' or order.status == 'demo_paid' %}
+    <h1>Спасибо за заказ!</h1>
+    <p>Сумма: <strong>{{ order.total|floatformat:0 }} ₽</strong></p>
+    {% elif order.status == 'canceled' %}
+    <h1>Оплата не прошла</h1>
+    <p>Попробуй оформить заказ ещё раз.</p>
+    <a class="detail-action" href="{% url 'cart_detail' %}">Вернуться в корзину <span aria-hidden="true">→</span></a>
+    {% else %}
+    <h1>Проверяем оплату</h1>
+    <p>Статус заказа обновится после подтверждения от ЮKassa.</p>
+    <meta http-equiv="refresh" content="4">
+    {% endif %}
+    <a class="detail-action" href="{% url 'catalog' %}">Вернуться в каталог <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}
